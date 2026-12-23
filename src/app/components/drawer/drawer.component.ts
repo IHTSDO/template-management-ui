@@ -1,6 +1,6 @@
-import {Component, Input, OnInit} from '@angular/core';
+import {Component, Input, OnInit, ChangeDetectionStrategy} from '@angular/core';
 import {DrawerService} from '../../services/drawer.service';
-import {NgClass, CommonModule} from '@angular/common';
+import { NgClass, CommonModule } from '@angular/common';
 import {ConfigService} from '../../services/config.service';
 import {User} from '../../models/user';
 
@@ -8,6 +8,7 @@ import {User} from '../../models/user';
     selector: 'app-drawer',
     imports: [CommonModule, NgClass],
     templateUrl: './drawer.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './drawer.component.scss'
 })
 export class DrawerComponent implements OnInit {

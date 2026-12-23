@@ -1,9 +1,9 @@
-import {Component, OnInit} from '@angular/core';
+import {Component, OnInit, ChangeDetectionStrategy} from '@angular/core';
 import {Subscription} from 'rxjs';
 import {TemplateService} from '../../services/template/template.service';
 import {TerminologyServerService} from '../../services/terminologyServer/terminology-server.service';
 import {ModalService} from '../../services/modal/modal.service';
-import { CommonModule } from '@angular/common';
+
 import { MatTooltip } from '@angular/material/tooltip';
 import { ModalComponent } from '../modal/modal.component';
 import { AcceptabilityMapPipe } from '../../pipes/acceptability-map/acceptability-map.pipe';
@@ -12,7 +12,8 @@ import { AcceptabilityMapPipe } from '../../pipes/acceptability-map/acceptabilit
     selector: 'app-template-view',
     templateUrl: './template-view.component.html',
     styleUrls: ['./template-view.component.scss'],
-    imports: [CommonModule, MatTooltip, ModalComponent, AcceptabilityMapPipe]
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [MatTooltip, ModalComponent, AcceptabilityMapPipe]
 })
 export class TemplateViewComponent implements OnInit {
 

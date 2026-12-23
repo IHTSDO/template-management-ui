@@ -1,4 +1,4 @@
-import { enableProdMode } from '@angular/core';
+import { enableProdMode, provideZoneChangeDetection } from '@angular/core';
 
 
 import 'zone.js';
@@ -8,5 +8,5 @@ import { appConfig } from './app/app.config';
 
 enableProdMode();
 
-bootstrapApplication(AppComponent, appConfig)
+bootstrapApplication(AppComponent, {...appConfig, providers: [provideZoneChangeDetection(), ...appConfig.providers]})
     .catch(err => console.log(err));

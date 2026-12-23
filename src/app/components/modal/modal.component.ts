@@ -1,10 +1,11 @@
-import {Component, ViewEncapsulation, ElementRef, Input, OnInit, OnDestroy} from '@angular/core';
+import {Component, ViewEncapsulation, ElementRef, Input, OnInit, OnDestroy, ChangeDetectionStrategy} from '@angular/core';
 import {ModalService} from '../../services/modal/modal.service';
 
 @Component({
     selector: 'app-modal',
     templateUrl: 'modal.component.html',
     styleUrls: ['modal.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     encapsulation: ViewEncapsulation.None
 })
 export class ModalComponent implements OnInit, OnDestroy {

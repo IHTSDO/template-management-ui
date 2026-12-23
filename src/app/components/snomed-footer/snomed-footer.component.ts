@@ -1,8 +1,9 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 
 @Component({
     selector: 'app-snomed-footer',
     templateUrl: './snomed-footer.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ['./snomed-footer.component.scss']
 })
 export class SnomedFooterComponent implements OnInit {

@@ -1,28 +1,40 @@
 <nav class="navbar sticky-top navbar-dark bg-dark p-2 pe-2">
-    <a class="logo" routerLink="/">
-        <img class="logo me-2 p-0" src="/template-management/assets/small_logo.png">
-        <span class="title text-ghost-grey">SNOMED CT Template Management Tool</span>
-    </a>
+  <a class="logo" routerLink="/">
+    <img class="logo me-2 p-0" src="/template-management/assets/small_logo.png">
+    <span class="title text-ghost-grey">SNOMED CT Template Management Tool</span>
+  </a>
 
-    <ng-container [ngSwitch]="environment">
-        <div *ngSwitchCase="'local'" class="banner text-white local"></div>
-        <div *ngSwitchCase="'dev'" class="banner text-white dev"></div>
-        <div *ngSwitchCase="'uat'" class="banner text-white uat"></div>
-        <div *ngSwitchCase="'training'" class="banner text-white training"></div>
-        <div *ngSwitchDefault class="banner text-white d-none"></div>
-    </ng-container>
+  @switch (environment) {
+    @case ('local') {
+      <div class="banner text-white local"></div>
+    }
+    @case ('dev') {
+      <div class="banner text-white dev"></div>
+    }
+    @case ('uat') {
+      <div class="banner text-white uat"></div>
+    }
+    @case ('training') {
+      <div class="banner text-white training"></div>
+    }
+    @default {
+      <div class="banner text-white d-none"></div>
+    }
+  }
 
-    <div *ngIf="user" class="float-right mx-3">
-        <div class="logout d-inline-block m-2" (click)="logout()">
-            <span class="px-2 text-ghost-grey">Logout</span>
-        </div>
-        <div class="user d-inline-block m-2">
-            <span class="px-2 text-ghost-grey">{{user.firstName}} {{user.lastName}}</span>
-        </div>
-        <div class="drawer d-inline-block m-2" (click)="openDrawer()">
-            <span class="rounded px-2 text-center text-ghost-grey">
-                    <i class="fa-solid fa-grip"></i>
-            </span>
-        </div>
+  @if (user) {
+    <div class="float-right mx-3">
+      <div class="logout d-inline-block m-2" (click)="logout()">
+        <span class="px-2 text-ghost-grey">Logout</span>
+      </div>
+      <div class="user d-inline-block m-2">
+        <span class="px-2 text-ghost-grey">{{user.firstName}} {{user.lastName}}</span>
+      </div>
+      <div class="drawer d-inline-block m-2" (click)="openDrawer()">
+        <span class="rounded px-2 text-center text-ghost-grey">
+          <i class="fa-solid fa-grip"></i>
+        </span>
+      </div>
     </div>
+  }
 </nav>

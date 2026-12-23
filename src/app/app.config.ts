@@ -1,4 +1,4 @@
-import { provideHttpClient, withInterceptors } from "@angular/common/http";
+import { provideHttpClient, withInterceptors, withXhr } from "@angular/common/http";
 import { ApplicationConfig, importProvidersFrom } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { MatTooltipModule } from "@angular/material/tooltip";
@@ -12,7 +12,7 @@ export const appConfig: ApplicationConfig = {
      providers: [
         importProvidersFrom(BrowserModule, FormsModule, NgbTypeaheadModule, MatTooltipModule),
         EnvServiceProvider,
-        provideHttpClient(withInterceptors([headerInterceptorFn])),
+        provideHttpClient(withXhr(), withInterceptors([headerInterceptorFn])),
         provideToastr()
     ]
 };

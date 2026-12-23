@@ -1,8 +1,8 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import {Subscription} from 'rxjs';
 import {TemplateService} from '../../services/template/template.service';
 import {SnomedUtilityService} from '../../services/snomedUtility/snomed-utility.service';
-import { CommonModule } from '@angular/common';
+
 import { FormsModule } from '@angular/forms';
 import { AlphabeticalPipe } from '../../pipes/alphabetical/alphabetical.pipe';
 import { TextFilterPipe } from '../../pipes/text-filter/text-filter.pipe';
@@ -14,7 +14,8 @@ import { CategoryPipe } from '../../pipes/category/category.pipe';
     selector: 'app-left-sidebar',
     templateUrl: './left-sidebar.component.html',
     styleUrls: ['./left-sidebar.component.scss'],
-    imports: [CommonModule, FormsModule, AlphabeticalPipe, TextFilterPipe, AlphabeticalSemanticTagPipe, OutdatedPipe, CategoryPipe]
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [FormsModule, AlphabeticalPipe, TextFilterPipe, AlphabeticalSemanticTagPipe, OutdatedPipe, CategoryPipe]
 })
 export class LeftSidebarComponent implements OnInit {
 

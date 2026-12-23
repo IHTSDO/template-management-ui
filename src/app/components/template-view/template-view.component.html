@@ -1,66 +1,85 @@
-<div class="template-view p-5" *ngIf="activeTemplate else noTemplate">
+@if (activeTemplate) {
+  <div class="template-view p-5">
     <h2 class="mb-3">{{activeTemplate.name}}
-        <span *ngIf="definitionStatusCheck(activeTemplate.conceptOutline.definitionStatus)"
-              matTooltip="Fully Defined"
-              class="rounded-circle bg-sea-buckthorn definitionStatus text-center">&#8801;</span>
-        <span *ngIf="!definitionStatusCheck(activeTemplate.conceptOutline.definitionStatus)"
-              matTooltip="Primitive"
-              class="rounded-circle bg-sea-buckthorn definitionStatus text-center">&nbsp;</span>
-        <span class="p-3 template-syntax-icon"><i class="fas fa-external-link-alt" (click)="modalService.open('template-syntax-modal')"></i></span>
+      @if (definitionStatusCheck(activeTemplate.conceptOutline.definitionStatus)) {
+        <span
+          matTooltip="Fully Defined"
+        class="rounded-circle bg-sea-buckthorn definitionStatus text-center">&#8801;</span>
+      }
+      @if (!definitionStatusCheck(activeTemplate.conceptOutline.definitionStatus)) {
+        <span
+          matTooltip="Primitive"
+        class="rounded-circle bg-sea-buckthorn definitionStatus text-center">&nbsp;</span>
+      }
+      <span class="p-3 template-syntax-icon"><i class="fas fa-external-link-alt" (click)="modalService.open('template-syntax-modal')"></i></span>
     </h2>
     <h4 class="my-3 text-river-bed"><span matTooltip="Domain">{{activeTemplate.domain}}</span></h4>
     <div class="template-expressions rounded-lg border mb-5">
-        <div *ngFor="let template of activeTemplate.conceptOutline.descriptions" class="input-group px-3 my-3">
-            <div class="input-group-prepend">
-                <span class="input-group-text w-8r text-center">{{template.type}}</span>
+      @for (template of activeTemplate.conceptOutline.descriptions; track template) {
+        <div class="input-group px-3 my-3">
+          <div class="input-group-prepend">
+            <span class="input-group-text w-8r text-center">{{template.type}}</span>
+          </div>
+          <div id="template" class="form-control template" [contentEditable]="false" [innerHTML]="constructTemplate(template.initialTerm)"></div>
+          <!--            <input class="form-control template" [value]="template.initialTerm" [disabled]="true">-->
+          <div class="input-group-append" matTooltip="{{readableCaseSignificance(template.caseSignificance)}}">
+            <span class="input-group-text justify-content-center case-sensitivity">{{caseSignificance(template.caseSignificance)}}</span>
+          </div>
+          @for (map of acceptabilityMap(template.acceptabilityMap) | acceptabilityMap; track map) {
+            <div class="input-group-append" matTooltip="{{readableAcceptabilityMap(template.acceptabilityMap)}}">
+              <span class="input-group-text justify-content-center acceptability-map">{{map}}</span>
             </div>
-            <div id="template" class="form-control template" [contentEditable]="false" [innerHTML]="constructTemplate(template.initialTerm)"></div>
-<!--            <input class="form-control template" [value]="template.initialTerm" [disabled]="true">-->
-            <div class="input-group-append" matTooltip="{{readableCaseSignificance(template.caseSignificance)}}">
-                <span class="input-group-text justify-content-center case-sensitivity">{{caseSignificance(template.caseSignificance)}}</span>
-            </div>
-            <div *ngFor="let map of acceptabilityMap(template.acceptabilityMap) | acceptabilityMap" class="input-group-append" matTooltip="{{readableAcceptabilityMap(template.acceptabilityMap)}}">
-                <span class="input-group-text justify-content-center acceptability-map">{{map}}</span>
-            </div>
+          }
         </div>
+      }
     </div>
-    <ng-container *ngIf="relationshipTypes">
-        <div *ngFor="let axiom of activeTemplate.conceptOutline.classAxioms" class="template-expressions rounded-lg border mb-5">
-            <h2 class="p-3 mb-0">Slots</h2>
-            <ng-container *ngFor="let relationship of axiom.relationships; let i = index">
-                <hr *ngIf="(axiom.relationships[i - 1]?.groupId !== relationship.groupId)" class="w-100 my-0"/>
-                <div class="input-group px-3 pt-3" [class.darker]="!groupCheck(relationship.groupId)" [class.pb-3]="(axiom.relationships[i + 1]?.groupId !== relationship.groupId)"
-                     (mouseenter)="addHighlight(matchColours(relationship.targetSlot?.slotName))" (mouseleave)="removeHighlight(matchColours(relationship.targetSlot?.slotName))">
-                    <div class="input-group-prepend"><div class="color-bar {{matchColours(relationship.targetSlot?.slotName)}}">&nbsp;&nbsp;&nbsp;</div></div>
-                    <div class="input-group-prepend">
-                        <span class="input-group-text w-20r text-center attribute">{{matchRelationshipType(relationship.type.conceptId)}}</span>
-                    </div>
-                    <div *ngIf="relationship.target" class="form-control relationship-slot {{getDefinitionStatus(relationship.target.conceptId)}}" [contentEditable]="false">{{matchRelationshipTarget(relationship.target.conceptId)}}</div>
-                    <div *ngIf="!relationship.target" class="form-control type relationship-slot {{matchColours(relationship.targetSlot?.slotName)}}" [contentEditable]="false">{{relationship.targetSlot.allowableRangeECL}}</div>
-                    <div *ngIf="!cardinalityCheck(relationship.cardinalityMin)" class="input-group-append">
-                        <span class="input-group-text">OPTIONAL</span>
-                    </div>
+    @if (relationshipTypes) {
+      @for (axiom of activeTemplate.conceptOutline.classAxioms; track axiom) {
+        <div class="template-expressions rounded-lg border mb-5">
+          <h2 class="p-3 mb-0">Slots</h2>
+          @for (relationship of axiom.relationships; track relationship; let i = $index) {
+            @if ((axiom.relationships[i - 1]?.groupId !== relationship.groupId)) {
+              <hr class="w-100 my-0"/>
+            }
+            <div class="input-group px-3 pt-3" [class.darker]="!groupCheck(relationship.groupId)" [class.pb-3]="(axiom.relationships[i + 1]?.groupId !== relationship.groupId)"
+              (mouseenter)="addHighlight(matchColours($safeNavigationMigration(relationship.targetSlot?.slotName)))" (mouseleave)="removeHighlight(matchColours($safeNavigationMigration(relationship.targetSlot?.slotName)))">
+              <div class="input-group-prepend"><div class="color-bar {{matchColours($safeNavigationMigration(relationship.targetSlot?.slotName))}}">&nbsp;&nbsp;&nbsp;</div></div>
+              <div class="input-group-prepend">
+                <span class="input-group-text w-20r text-center attribute">{{matchRelationshipType(relationship.type.conceptId)}}</span>
+              </div>
+              @if (relationship.target) {
+                <div class="form-control relationship-slot {{getDefinitionStatus(relationship.target.conceptId)}}" [contentEditable]="false">{{matchRelationshipTarget(relationship.target.conceptId)}}</div>
+              }
+              @if (!relationship.target) {
+                <div class="form-control type relationship-slot {{matchColours($safeNavigationMigration(relationship.targetSlot?.slotName))}}" [contentEditable]="false">{{relationship.targetSlot.allowableRangeECL}}</div>
+              }
+              @if (!cardinalityCheck(relationship.cardinalityMin)) {
+                <div class="input-group-append">
+                  <span class="input-group-text">OPTIONAL</span>
                 </div>
-            </ng-container>
+              }
+            </div>
+          }
         </div>
-    </ng-container>
-</div>
-<ng-template #noTemplate>
-    <div class="template-view p-5">
-        <h2 class="no-template text-center p-5">- Please select a template from the list on the left -</h2>
-    </div>
-</ng-template>
+      }
+    }
+  </div>
+} @else {
+  <div class="template-view p-5">
+    <h2 class="no-template text-center p-5">- Please select a template from the list on the left -</h2>
+  </div>
+}
 
 <app-modal id="template-syntax-modal" class="modal template-syntax-modal" [size]="'xl'">
-    <h3 header class="mb-0">Template Syntax</h3>
-    <ng-container body>
-        <div class="tab-pane fade template-syntax p-5 show active">
-            <div class="template-syntax-container p-5">
-                <p class="mb-0">{{activeTemplate?.logicalTemplate}}</p>
-            </div>
-        </div>
-    </ng-container>
-    <div footer>
-        <button type="button" class="btn btn" (click)="modalService.close('template-syntax-modal')">CLOSE</button>
+  <h3 header class="mb-0">Template Syntax</h3>
+  <ng-container body>
+    <div class="tab-pane fade template-syntax p-5 show active">
+      <div class="template-syntax-container p-5">
+        <p class="mb-0">{{activeTemplate?.logicalTemplate}}</p>
+      </div>
     </div>
+  </ng-container>
+  <div footer>
+    <button type="button" class="btn btn" (click)="modalService.close('template-syntax-modal')">CLOSE</button>
+  </div>
 </app-modal>
